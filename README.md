@@ -61,4 +61,4 @@ With both xAI settings present, NOVA OS sends typed prompts and speech transcrip
 
 ## License
 
-MIT. Copyright (c) 2026 Paul Avila.
+Copyright (c) 2026 Paul Avila. All rights reserved. Source is shared for viewing only; no copying, reuse, or redistribution of the code or the NOVA orb artwork without written permission. See LICENSE.

@@ -3,7 +3,7 @@
   "version": "3.0.0",
   "description": "Windows desktop AI companion with an animated orb and a holographic HUD.",
   "author": "Paul Avila",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "main": "main.cjs",
   "scripts": {
     "start": "electron ."
