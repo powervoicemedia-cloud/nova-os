@@ -1,0 +1,11 @@
+{
+  "voiceEnabled": false,
+  "wakePhrase": "Hey Nova",
+  "spicyFaceImage": "",
+  "windowHelper": "koffi",
+  "preview": false,
+  "hotkeys": {
+    "toggle": "Control+Alt+N",
+    "quit": ""
+  }
+}

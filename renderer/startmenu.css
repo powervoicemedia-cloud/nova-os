@@ -1,0 +1,44 @@
+/* Start flyout uses the same surfaces and spacing as Quick Settings. */
+#startmenu {
+  position: fixed; z-index: 50; width: min(408px,calc(100vw - 40px)); display: flex;
+  flex-direction: column; gap: 8px; padding: 16px; border: 1px solid var(--line);
+  border-radius: var(--radius); background: linear-gradient(150deg,#261522,#110c16 72%);
+  box-shadow: 0 24px 77px #000b,0 0 32px #ff2e4d17; color: var(--ink);
+  opacity: 0; transform: translateY(8px); transition: opacity .2s ease,transform .2s ease;
+}
+#startmenu.open { opacity: 1; transform: none; }
+.sm-head { display: grid; gap: 8px; }
+.sm-title { display: flex; align-items: center; justify-content: space-between; }
+.sm-title .icon { color: var(--red); }
+.sm-title button { min-height: 24px; }
+.sm-search {
+  display: flex; align-items: center; gap: 6px; height: 39px; padding-inline: 10px;
+  border: 1px solid var(--line); border-radius: 9px; background: #ffffff06;
+}
+.sm-search:focus-within { border-color: #ff2e4d90; }
+.sm-search svg { width: 16px; height: 16px; flex: none; fill: none; stroke: #ff90b8; stroke-width: 2; }
+.sm-search input { flex: 1; min-width: 0; background: none; padding: 0; border: 0; outline: none; }
+.sm-links { font-size: 13px; color: var(--muted); }
+.sm-links summary { cursor: pointer; padding: 3px 0; }
+.sm-links[open] { overflow: auto; flex: 0 1 auto; min-height: 54px; }
+.sm-quick, #sm-pins { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; margin-block: 5px; }
+.sm-quick button, .sm-pin { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 13px; text-align: left; }
+.sm-quick svg { width: 17px; height: 17px; fill: none; stroke: #ff90b8; stroke-width: 1.7; flex: none; }
+.sm-lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.sm-all { display: flex; flex-direction: column; min-height: 0; }
+.sm-all h4 { display: flex; align-items: baseline; gap: 8px; margin: 4px 0 7px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+.sm-all h4 small { font-weight: 400; letter-spacing: normal; text-transform: none; }
+#sm-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; align-content: start; overflow: auto; scrollbar-width: thin; }
+.sm-app { min-height: 38px; display: flex; align-items: center; gap: 7px; text-align: left; font-size: 13px; }
+.sm-app .sm-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sm-app small { display: none; }
+.sm-app.sel { border-color: #ff52637a; background: #ff2e4d15; }
+.sm-ic { display: grid; place-items: center; flex: none; width: 18px; height: 18px; }
+.sm-ic img { width: 100%; height: 100%; object-fit: contain; }
+.sm-mono { color: #ff90b8; font-size: 12px; }
+.sm-empty { grid-column: 1/-1; color: var(--muted); font-size: 13px; }
+.sm-foot { margin-top: 5px; padding-top: 12px; border-top: 1px solid var(--line); }
+.sm-power { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+.sm-power button { padding: 0 7px; white-space: nowrap; font-size: 13px; }
+body.nova-night #startmenu, body.nova-night #quick-panel { visibility: hidden; }

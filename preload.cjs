@@ -1,0 +1,21 @@
+const {contextBridge,ipcRenderer}=require('electron');
+contextBridge.exposeInMainWorld('nova',{
+  apps:()=>ipcRenderer.invoke('apps'),
+  smApps:force=>ipcRenderer.invoke('sm-apps',force===true),
+  smIcons:ids=>ipcRenderer.invoke('sm-icons',ids),
+  smLaunch:id=>ipcRenderer.invoke('sm-launch',id),
+  smQuick:key=>ipcRenderer.invoke('sm-quick',key),
+  windows:()=>ipcRenderer.invoke('windows'),
+  focus:hwnd=>ipcRenderer.invoke('focus',hwnd),
+  power:action=>ipcRenderer.invoke('power',action),
+  desktop:()=>ipcRenderer.invoke('desktop'),
+  config:()=>ipcRenderer.invoke('shell-config'),
+  spiceImage:()=>ipcRenderer.invoke('spice-image'),
+  listen:mode=>ipcRenderer.invoke('voice-listen',mode),
+  stopListening:()=>ipcRenderer.invoke('voice-stop'),
+  chat:text=>ipcRenderer.invoke('nova-chat',text),
+  storage:()=>ipcRenderer.invoke('storage'),
+  heartbeat:(d)=>ipcRenderer.send('nova-heartbeat',d||{}),
+  heartbeatPause:()=>ipcRenderer.send('nova-heartbeat-pause'),
+  closeWindow:hwnd=>ipcRenderer.invoke('close-window',hwnd)
+});

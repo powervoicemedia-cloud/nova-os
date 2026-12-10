@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'none'">
+  <title>NOVA OS</title>
+  <link rel="stylesheet" href="v3.css">
+  <link rel="stylesheet" href="startmenu.css">
+</head>
+<body class="screen home">
+  <div class="holo-vignette" aria-hidden="true"></div>
+  <div class="holo-edge holo-edge-top" aria-hidden="true"><span class="holo-edge-pulse"></span></div>
+  <div class="holo-edge holo-edge-bottom" aria-hidden="true"><span class="holo-edge-pulse"></span></div>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 6-2 7-2 8h16c0-1-2-2-2-8m-8 11a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="icon-fx" viewBox="0 0 24 24"><path d="m12 2 2.4 6.1L21 10l-5 3.9.6 6.6-4.6-3.8-4.6 3.8.6-6.6L3 10l6.6-1.9Z"/></symbol>
+    <symbol id="icon-audio" viewBox="0 0 24 24"><path d="M3 10h4l5-4v12l-5-4H3zm12-1a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="icon-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-3 0h6"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="m10 3-.7 3-2 .9-2.8-1.4-2 3.5 2 2.1V13l-2 2.1 2 3.5 2.8-1.4 2 .9.7 3h4l.7-3 2-.9 2.8 1.4 2-3.5-2-2.1v-1.9l2-2.1-2-3.5-2.8 1.4-2-.9-.7-3Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  </svg>
+  <header class="bar top">
+    <div class="brand"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-orbit"/></svg></span><h1>NOVA <span>OS</span></h1><small>Desktop companion</small></div>
+    <div class="services middle group" aria-label="Service availability">
+      <span class="pill" id="service-voice"><i class="dot"></i>Voice</span>
+      <span class="pill" id="service-chat"><i class="dot"></i>Grok</span>
+    </div>
+    <div class="group">
+      <button id="notif-btn" class="button" title="Notifications" aria-label="Notifications" aria-expanded="false">
+        <svg class="icon" aria-hidden="true"><use href="#icon-bell"/></svg><span id="notif-count" class="count" hidden></span>
+      </button>
+      <button id="command-btn" aria-label="Commands" title="Commands (Ctrl+K)"><kbd>Ctrl K</kbd></button>
+    </div>
+  </header>
+  <main class="dashboard">
+    <div class="stack center">
+      <section id="stage" aria-label="Nova voice and audio">
+        <div id="dome-status" hidden><svg class="icon" aria-hidden="true"><use href="#icon-mic"/></svg><span></span></div>
+      </section>
+      <div class="companion-controls">
+        <p id="voice-status" role="status" hidden></p>
+        <form id="chat-form" hidden>
+          <label class="sr-only" for="chat-text">Message Nova</label>
+          <input id="chat-text" placeholder="Message Nova" maxlength="1000" autocomplete="off" required>
+          <button class="button" type="submit">Send</button>
+        </form>
+        <p id="chat-reply" aria-live="polite" hidden></p>
+      </div>
+    </div>
+  </main>
+  <footer class="bar dock">
+    <button id="start-orb" class="start-orb" aria-label="Start" title="Start"></button>
+    <div id="windows" class="tasks" aria-label="Open windows"></div>
+    <div class="dock-right">
+      <div id="quick" class="quick" aria-label="Quick settings">
+        <button id="qt-fx" class="qt" aria-label="FX"><svg class="icon" aria-hidden="true"><use href="#icon-fx"/></svg><b class="sr-only">MAX</b></button>
+        <button id="qt-toast" class="qt" aria-label="Toasts"><svg class="icon" aria-hidden="true"><use href="#icon-bell"/></svg><b class="sr-only">ON</b></button>
+        <button id="qt-audio" class="qt" aria-label="Audio"><svg class="icon" aria-hidden="true"><use href="#icon-audio"/></svg><b class="sr-only">ON</b></button>
+        <button id="qt-wake" disabled aria-pressed="false" class="qt" aria-label="Hands-free voice"><svg class="icon" aria-hidden="true"><use href="#icon-mic"/></svg><b class="sr-only">OFF</b></button>
+        <button id="qt-spice" class="qt" aria-label="Spice mode" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-fx"/></svg><b class="sr-only">OFF</b></button>
+        <button id="qt-desk" class="qt" aria-label="Show Desktop"><svg class="icon" aria-hidden="true"><use href="#icon-display"/></svg><b class="sr-only">Show</b></button>
+      </div>
+      <div class="dock-stat clock"><div id="clock-ring" class="ring meter"><svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg></div><div><small id="clock-date"></small><b class="num" id="clock-time"></b><small class="greeting" id="greeting"></small></div></div>
+    </div>
+  </footer>
+  <section id="quick-panel" class="card flyout" aria-label="Quick Settings" hidden>
+    <header class="card-head"><h2><svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg>Quick Settings</h2><button id="quick-close" aria-label="Close Quick Settings">×</button></header>
+    <div class="settings-list" id="quick-list"></div>
+  </section>
+  <aside id="notif-panel" hidden aria-label="Notifications"><h2>Alerts &amp; Activity</h2><p id="notif-empty">All quiet</p><ul id="notif-list"></ul></aside>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2><p id="confirm-text"></p>
+      <div><button id="confirm-no" value="no" autofocus>Cancel</button><button id="confirm-yes" value="yes"></button></div>
+    </form>
+  </dialog>
+  <script defer src="v3.js"></script>
+  <script defer src="hud-fx.js"></script>
+  <script defer src="type-fx.js"></script>
+  <script defer src="nova-face/face-meta.js"></script>
+  <script defer src="dome-face.js"></script>
+  <script defer src="orb-fx.js"></script>
+  <script defer src="startmenu.js"></script>
+  <script defer src="features.js"></script>
+  <script defer src="voice.js"></script>
+  <script defer src="palette.js"></script>
+</body>
+</html>
