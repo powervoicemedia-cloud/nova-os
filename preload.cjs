@@ -10,6 +10,7 @@ contextBridge.exposeInMainWorld('nova',{
   power:action=>ipcRenderer.invoke('power',action),
   desktop:()=>ipcRenderer.invoke('desktop'),
   config:()=>ipcRenderer.invoke('shell-config'),
+  demo:()=>ipcRenderer.invoke('demo-data'),
   spiceImage:()=>ipcRenderer.invoke('spice-image'),
   listen:mode=>ipcRenderer.invoke('voice-listen',mode),
   stopListening:()=>ipcRenderer.invoke('voice-stop'),

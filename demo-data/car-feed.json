@@ -1,0 +1,15 @@
+{
+  "source": "demo",
+  "name": "Demo Car",
+  "batteryPercent": 78,
+  "rangeMiles": 204,
+  "locked": true,
+  "charging": true,
+  "tirePressurePsi": {
+    "frontLeft": 35,
+    "frontRight": 35,
+    "rearLeft": 36,
+    "rearRight": 36
+  },
+  "location": "Demo Garage"
+}

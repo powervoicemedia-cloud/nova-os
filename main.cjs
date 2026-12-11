@@ -5,6 +5,7 @@ const {parseEnv}=require('node:util');
 const storage=require('./storage.cjs');
 const win32=require('./windows.cjs');
 const createVoice=require('./voice.cjs');
+const {isDemoEnabled,loadDemoData}=require('./demo.cjs');
 
 // Prevent Chromium from stopping presentation when it wrongly thinks the fullscreen window is occluded.
 (function applyChromiumFlags(){
@@ -53,6 +54,7 @@ catch (error) {
 }
 
 const preview = process.argv.includes('--preview') || cfg.preview === true;
+const demo = isDemoEnabled(cfg);
 let win = null, tray = null, quitting = false;
 let windowRequested = true;
 let userDesktop = false, userMinimized = false;
@@ -64,7 +66,7 @@ function isOurSender(e){try{return !!(e&&e.sender&&!e.sender.isDestroyed()&&wcAl
 const voice = createVoice({
   enabled: !preview && cfg.voiceEnabled === true,
   wakePhrase: cfg.wakePhrase,
-  apiKey: process.env.XAI_API_KEY ?? envConfig.XAI_API_KEY,
+  apiKey: demo ? undefined : (process.env.XAI_API_KEY ?? envConfig.XAI_API_KEY),
   model: process.env.XAI_MODEL ?? envConfig.XAI_MODEL,
 });
 delete process.env.XAI_API_KEY;
@@ -88,6 +90,7 @@ ipcMain.handle('voice-listen', (e, mode) =>
 ipcMain.handle('voice-stop', e => isOurSender(e) ? voice.stop() : undefined);
 ipcMain.handle('nova-chat', (e, text) => isOurSender(e) ? voice.chat(text) : {ok:false});
 ipcMain.handle('storage', e => isOurSender(e) ? storage.snapshot() : {ok:false});
+ipcMain.handle('demo-data', e => isOurSender(e) && demo ? loadDemoData() : {demo:false});
 
 const iconCache=new Map();
 async function iconFor(file){

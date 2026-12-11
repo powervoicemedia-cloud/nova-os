@@ -1,0 +1,29 @@
+{
+  "source": "demo",
+  "location": "Demo City",
+  "unit": "°F",
+  "current": {
+    "temperature": 48,
+    "condition": "Partly cloudy"
+  },
+  "forecast": [
+    {
+      "date": "2026-12-12",
+      "condition": "Mostly sunny",
+      "high": 53,
+      "low": 40
+    },
+    {
+      "date": "2026-12-13",
+      "condition": "Light rain",
+      "high": 49,
+      "low": 41
+    },
+    {
+      "date": "2026-12-14",
+      "condition": "Cloudy",
+      "high": 50,
+      "low": 42
+    }
+  ]
+}

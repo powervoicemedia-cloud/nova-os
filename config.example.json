@@ -4,6 +4,7 @@
   "spicyFaceImage": "",
   "windowHelper": "koffi",
   "preview": false,
+  "demo": false,
   "hotkeys": {
     "toggle": "Control+Alt+N",
     "quit": ""

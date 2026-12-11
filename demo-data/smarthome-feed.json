@@ -1,0 +1,46 @@
+{
+  "source": "demo",
+  "lights": [
+    {
+      "room": "Demo Living Room",
+      "on": true,
+      "brightness": 65
+    },
+    {
+      "room": "Demo Kitchen",
+      "on": true,
+      "brightness": 85
+    },
+    {
+      "room": "Demo Studio",
+      "on": false,
+      "brightness": 0
+    }
+  ],
+  "thermostat": {
+    "current": 69,
+    "target": 71,
+    "unit": "°F",
+    "mode": "Heat"
+  },
+  "locks": [
+    {
+      "name": "Demo Front Door",
+      "locked": true
+    },
+    {
+      "name": "Demo Side Door",
+      "locked": true
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Front Porch Demo Cam",
+      "online": true
+    },
+    {
+      "name": "Demo Garage Cam",
+      "online": false
+    }
+  ]
+}

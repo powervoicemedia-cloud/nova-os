@@ -33,11 +33,11 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => { toast.hidden = true; }, ms);
   };
-  window.novaNotify = (id, message, detail) => {
+  window.novaNotify = (id, message, detail, {quiet = false} = {}) => {
     const previous = alerts.get(id);
     if (message) {
       alerts.set(id,{message,detail});
-      if (previous?.message !== message) window.novaToast(message);
+      if (!quiet && previous?.message !== message) window.novaToast(message);
     } else alerts.delete(id);
     renderAlerts();
   };

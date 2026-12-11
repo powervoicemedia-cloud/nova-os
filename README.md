@@ -58,6 +58,22 @@ With both xAI settings present, NOVA OS sends typed prompts and speech transcrip
 | `voice.cjs`, `voice-worker.ps1` | Optional Grok chat and local Windows speech recognition. |
 | `windows.cjs`, `startmenu.cjs`, `shell-apps.cjs` | Windows window controls and app discovery. |
 | `storage.cjs` | Local drive capacity summary. |
+| `demo.cjs` | Demo mode detection and local feed loading. |
+| `demo-data/` | Fictional inbox, calendar, smart-home, vehicle, and weather feeds. |
+
+## Demo mode
+
+Demo mode fills the dashboard with fictional sample data from `demo-data/`. All demo data is fictional, and no accounts are contacted in demo mode.
+
+From the project root in PowerShell, run either command below, or set `"demo": true` in `config.json` and start NOVA OS.
+
+```powershell
+$env:NOVA_DEMO="1"; npm start
+```
+
+```powershell
+npx electron . --demo
+```
 
 ## License
 

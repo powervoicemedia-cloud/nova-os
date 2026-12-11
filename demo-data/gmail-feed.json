@@ -1,0 +1,79 @@
+{
+  "source": "demo",
+  "account": "demo@example.com",
+  "syncedAt": "2026-12-11T16:30:00Z",
+  "emails": [
+    {
+      "id": "demo-mail-1",
+      "subject": "Demo meeting notes",
+      "from": "Alex Demo <alex.demo@example.com>",
+      "snippet": "The sample meeting recap and next steps are ready for review.",
+      "date": "2026-12-11T15:00:00Z",
+      "unread": true,
+      "url": ""
+    },
+    {
+      "id": "demo-mail-2",
+      "subject": "December demo newsletter",
+      "from": "Nova Demo Team <nova-demo@example.com>",
+      "snippet": "Catch up on this month's fictional studio projects.",
+      "date": "2026-12-11T12:00:00Z",
+      "unread": true,
+      "url": ""
+    },
+    {
+      "id": "demo-mail-3",
+      "subject": "Your demo delivery has shipped",
+      "from": "Sample Parcel Co <sample-parcel@example.com>",
+      "snippet": "The sample desk kit is on its way to the demo mailroom.",
+      "date": "2026-12-10T15:00:00Z",
+      "unread": true,
+      "url": ""
+    },
+    {
+      "id": "demo-mail-4",
+      "subject": "Sample invoice ready",
+      "from": "Fictional Coffee Co <fictional-coffee@example.com>",
+      "snippet": "Here is the sample invoice for the demo break room order.",
+      "date": "2026-12-10T12:00:00Z",
+      "unread": false,
+      "url": ""
+    },
+    {
+      "id": "demo-mail-5",
+      "subject": "Draft agenda for the demo review",
+      "from": "Jordan Sample <jordan.sample@example.com>",
+      "snippet": "I added time to walk through the sample dashboard.",
+      "date": "2026-12-9T15:00:00Z",
+      "unread": true,
+      "url": ""
+    },
+    {
+      "id": "demo-mail-6",
+      "subject": "Sample room booking confirmed",
+      "from": "Demo Studio Desk <demo-studio@example.com>",
+      "snippet": "Demo Office, Room B is reserved for the fictional workshop.",
+      "date": "2026-12-9T12:00:00Z",
+      "unread": false,
+      "url": ""
+    },
+    {
+      "id": "demo-mail-7",
+      "subject": "December sample reading list",
+      "from": "Example Reading Club <reading-club@example.com>",
+      "snippet": "Three imaginary book picks for a quiet afternoon.",
+      "date": "2026-12-8T15:00:00Z",
+      "unread": false,
+      "url": ""
+    },
+    {
+      "id": "demo-mail-8",
+      "subject": "Sample stock update",
+      "from": "Demo Supply Desk <demo-supply@example.com>",
+      "snippet": "The demo supply cabinet has been restocked.",
+      "date": "2026-12-8T12:00:00Z",
+      "unread": false,
+      "url": ""
+    }
+  ]
+}
